@@ -10,28 +10,28 @@ MG_2_6_0+PY8+Delphes (MLM, on default) (for record, Manuel: 0.1245 ± 9.6e-05 pb
 
 
 MLM:
-
-#*********************************************************************
-# Matching parameter (MLM only)
-#*********************************************************************
- 1 = ickkw            ! 0 no matching, 1 MLM
- 1.0 = alpsfact         ! scale factor for QCD emission vx
- False = chcluster        ! cluster only according to channel diag
- 5 = asrwgtflavor     ! highest quark flavor for a_s reweight
- False  = auto_ptj_mjj  ! Automatic setting of ptj and mjj if xqcut >0
-                                   ! (turn off for VBF and single top processes)
- 30.0   = xqcut   ! minimum kt jet measure between partons
+	
+	#*********************************************************************
+	# Matching parameter (MLM only)
+	#*********************************************************************
+	 1 = ickkw            ! 0 no matching, 1 MLM
+	 1.0 = alpsfact         ! scale factor for QCD emission vx
+	 False = chcluster        ! cluster only according to channel diag
+	 5 = asrwgtflavor     ! highest quark flavor for a_s reweight
+	 False  = auto_ptj_mjj  ! Automatic setting of ptj and mjj if xqcut >0
+	                                   ! (turn off for VBF and single top processes)
+	 30.0   = xqcut   ! minimum kt jet measure between partons
 
 
 proc:
 
-import model BaryogenX2N1Maj_withLeft-full
-define pr = b b~ p
-define jet = b b~ j
-generate pr pr > n t,(t > W+ b) @0
-add process pr pr > n t~, (t~ > W- b~) @0
-add process pr pr > n t jet,(t > W+ b) @1
-add process pr pr > n t~ jet, (t~ > W- b~) @1
-output monoTop_0+1j_all
-
-
+	import model BaryogenX2N1Maj_withLeft-full
+	define pr = b b~ p
+	define jet = b b~ j
+	generate pr pr > n t,(t > W+ b) @0
+	add process pr pr > n t~, (t~ > W- b~) @0
+	add process pr pr > n t jet,(t > W+ b) @1
+	add process pr pr > n t~ jet, (t~ > W- b~) @1
+	output monoTop_0+1j_all
+	
+	

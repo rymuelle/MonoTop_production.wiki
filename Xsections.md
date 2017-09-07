@@ -9,4 +9,18 @@ MG_2_6_0+PY8+Delphes (MLM, on default) (for record, Manuel: 0.1245 ± 9.6e-05 pb
 |RH all |4TeV   |15TeV  |.1, .1, 0                  |0.000304 +- 4.529e-06 pb|
 
 
+MLM:
+
+#*********************************************************************
+# Matching parameter (MLM only)
+#*********************************************************************
+ 1 = ickkw            ! 0 no matching, 1 MLM
+ 1.0 = alpsfact         ! scale factor for QCD emission vx
+ False = chcluster        ! cluster only according to channel diag
+ 5 = asrwgtflavor     ! highest quark flavor for a_s reweight
+ False  = auto_ptj_mjj  ! Automatic setting of ptj and mjj if xqcut >0
+                                   ! (turn off for VBF and single top processes)
+ 30.0   = xqcut   ! minimum kt jet measure between partons
+
+
 
